@@ -47,6 +47,19 @@ Registre d'état civil ancien revisité, rendu en **light premium** (blanc domin
 - Téléchargement : **PDF** via `POST /api/export/render-pdf` (Puppeteer, `setContent` → `page.pdf` A3 ; repli sur HTML si échec) ou **HTML** direct. Nom de fichier propre : `Arbre-Prenom-Nom-AAAA-MM-JJ`.
 - `app/api/export/pdf/route.ts` ne génère PAS le PDF : il renvoie les données (nodes/edges sanitizés + quota). Le rendu visuel est côté client.
 
+## Reprise sur nouveau PC (Mac, octobre 2026)
+
+Le projet vient d'un PC Windows. Sur Mac :
+
+1. `brew install node` (Node 22+)
+2. Cloner le repo (pas encore de remote Git — récupérer depuis Google Drive)
+3. `npm install`
+4. `cp .env.example .env.local` — renseigner les variables Prisma/Stripe/Auth
+5. `npx prisma migrate deploy` pour appliquer les migrations
+6. `npm run db:admin` pour créer un compte admin local
+7. `AUTH_DISABLED="true"` dans `.env.local` pour naviguer sans login en dev
+8. `npm run dev`
+
 ## Scripts DB & seed
 
 - `npm run db:admin` → crée/maj un compte ADMIN (`prisma/create-admin.ts`, défaut `admin@gate.local` / `Admin1234!`, `emailVerified` requis pour login credentials). Custom : `ADMIN_EMAIL=… ADMIN_PASSWORD=… npm run db:admin`.
